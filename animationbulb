@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bulb Cinematic Onboarding</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+  color: white;
+}
+
+.bg {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 30% 30%, #9abaab, #2d6b47, #abdcb6);
+  animation: moveBg 10s infinite alternate ease-in-out;
+  z-index: -1;
+}
+
+@keyframes moveBg {
+  from { transform: scale(1); }
+  to { transform: scale(1.2); }
+}
+
+.scene {
+  position: absolute;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  opacity: 0;
+  transition: opacity 1s;
+}
+
+.active { opacity: 1; }
+
+.logo {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  animation: pop 1s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(0.3); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+h1 {
+  opacity: 0;
+  animation: fadeText 1.5s ease forwards;
+  animation-delay: 0.5s;
+}
+
+@keyframes fadeText {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* DASHBOARD */
+.dashboard {
+  width: 900px;
+  height: 500px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  opacity: 0;
+  perspective: 1000px;
+}
+
+/* PANEL 3D + NEON */
+.panel {
+  border-radius: 20px;
+  opacity: 0;
+  filter: blur(10px);
+  transform: translateY(40px) scale(0.95);
+  overflow: hidden;
+  background: #69f0ae;
+  border: none;
+
+  box-shadow: 
+    0 10px 25px rgba(0,0,0,0.25),
+    0 20px 40px rgba(0,0,0,0.2),
+    0 30px 60px rgba(0,255,150,0.35),
+    0 50px 100px rgba(0,255,150,0.25),
+    inset 0 1px 0 rgba(255,255,255,0.3);
+
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* GLOW DARI BAWAH */
+.panel::after {
+  content: "";
+  position: absolute;
+  bottom: -25px;
+  left: 10%;
+  width: 80%;
+  height: 50px;
+  background: radial-gradient(circle, rgba(0,255,150,0.5), transparent 70%);
+  filter: blur(25px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* HOVER EFFECT */
+.panel:hover {
+  transform: translateY(-12px) scale(1.03);
+
+  box-shadow: 
+    0 20px 40px rgba(0,0,0,0.35),
+    0 30px 60px rgba(0,0,0,0.25),
+    0 40px 80px rgba(0,255,150,0.6),
+    0 60px 120px rgba(0,255,150,0.45),
+    inset 0 1px 0 rgba(255,255,255,0.4);
+}
+
+.panel img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  filter: contrast(1.2) saturate(1.2);
+}
+
+.panel .title {
+  padding: 10px;
+  font-weight: bold;
+  font-size: 14px;
+  color: #003d1f;
+}
+
+/* TOPBAR */
+.topbar {
+  position: absolute;
+  top: 30px;
+  display: flex;
+  gap: 15px;
+}
+
+.tag, .search {
+  opacity: 0;
+  transform: translateY(-40px);
+}
+
+/* TOMBOL HIJAU GELAP */
+.tag {
+  padding: 6px 14px;
+  border-radius: 20px;
+  background: #00c853;
+  color: white;
+  border: none;
+}
+
+/* SEARCH PUTIH */
+.search {
+  width: 200px;
+  background: rgba(255,255,255,0.85);
+  border-radius: 10px;
+  padding: 8px;
+  color: #222;
+}
+
+/* ANIMATIONS */
+.fadeBlurIn {
+  animation: fadeBlurIn 0.8s forwards;
+}
+
+@keyframes fadeBlurIn {
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+.slideDown {
+  animation: slideDown 0.8s forwards;
+}
+
+@keyframes slideDown {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.big {
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.center {
+  text-align: center;
+  max-width: 600px;
+}
+
+/* TEXT ANIMATION */
+.big, .scene h1 {
+  opacity: 0;
+  transform: translateY(30px) scale(0.95);
+}
+
+.scene.active .big,
+.scene.active h1 {
+  animation: textReveal 1s ease forwards;
+}
+
+.scene p {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.scene.active p {
+  animation: textFade 1s ease forwards;
+  animation-delay: 0.5s;
+}
+
+@keyframes textReveal {
+  0% { opacity: 0; transform: translateY(40px) scale(0.9); }
+  60% { opacity: 1; transform: translateY(-5px) scale(1.02); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes textFade {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.big {
+  text-shadow: 0 0 10px rgba(0,255,150,0.4),
+               0 0 20px rgba(0,255,150,0.2);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="scene active" id="scene1">
+  <img src="logo.png" class="logo">
+  <h1>Welcome to Bulb App</h1>
+</div>
+
+<div class="scene" id="scene2">
+
+  <div class="topbar">
+    <div class="tag" id="bulb">BULB</div>
+    <div class="search" id="search">Search...</div>
+    <div class="tag" id="blogs">Blogs</div>
+    <div class="tag" id="threads">Threads</div>
+  </div>
+
+  <div class="dashboard" id="dash">
+
+    <div class="panel">
+      <img src="crypto.jfif">
+      <div class="title">How Crypto Transactions Work</div>
+    </div>
+
+    <div class="panel">
+      <img src="orca.png">
+      <div class="title">SOARTY + xORCA: Yield vs Trade</div>
+    </div>
+
+    <div class="panel">
+      <img src="bulb1.jpg">
+      <div class="title">Bulb Progress</div>
+    </div>
+
+    <div class="panel">
+      <img src="bulb2.jpg">
+      <div class="title">How to Actually Earn on Bulbapp (Without Falling for the Hype)</div>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="scene" id="scene3">
+  <div class="big">Growth with a Bulb</div>
+  <p class="center">
+    A Web3 Social Media Platform, where ideas, passion and engagement are all rewarded 💡
+  </p>
+</div>
+
+<div class="scene" id="scene4">
+  <h1>Work Together</h1>
+  <p>Read to earn, write to earn</p>
+</div>
+
+<script>
+let current = 1;
+const total = 4;
+
+function animateDashboard() {
+  const dash = document.getElementById("dash");
+  dash.style.opacity = 1;
+
+  const sequence = ["bulb","search","blogs","threads"];
+  sequence.forEach((id, i) => {
+    setTimeout(() => {
+      document.getElementById(id).classList.add("slideDown");
+    }, 300 * i);
+  });
+
+  const panels = document.querySelectorAll(".panel");
+  panels.forEach((el, i) => {
+    setTimeout(() => {
+      el.classList.add("fadeBlurIn");
+    }, 1200 + (i * 400));
+  });
+}
+
+setInterval(() => {
+  document.getElementById("scene" + current).classList.remove("active");
+  current = current === total ? 1 : current + 1;
+  document.getElementById("scene" + current).classList.add("active");
+
+  if (current === 2) animateDashboard();
+
+}, 5000);
+</script>
+
+</body>
+</html>
